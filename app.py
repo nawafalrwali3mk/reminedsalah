@@ -81,7 +81,9 @@ def set_startup(enabled):
         return
     key_path = r"Software\Microsoft\Windows\CurrentVersion\Run"
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_SET_VALUE) as key:
-        if enabled:
+        if enabled and getattr(sys, "frozen", False):
+            winreg.SetValueEx(key, APP_NAME, 0, winreg.REG_SZ, f'"{sys.executable}" --minimized')
+        elif enabled:
             exe = sys.executable
             pyw = os.path.join(os.path.dirname(exe), "pythonw.exe")
             if os.path.exists(pyw):
