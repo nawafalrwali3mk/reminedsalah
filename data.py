@@ -48,6 +48,22 @@ CITIES = {
     "بغداد": (33.3152, 44.3661, "MWL"),
 }
 
+PRAYER_NAMES_EN = {
+    "fajr": "Fajr", "sunrise": "Sunrise", "dhuhr": "Dhuhr",
+    "asr": "Asr", "maghrib": "Maghrib", "isha": "Isha",
+}
+
+CITY_EN = {
+    "الرياض": "Riyadh", "جدة": "Jeddah", "مكة المكرمة": "Makkah", "المدينة المنورة": "Madinah",
+    "الدمام": "Dammam", "الخبر": "Khobar", "القطيف": "Qatif", "الجبيل": "Jubail",
+    "الأحساء (الهفوف)": "Al-Ahsa (Hofuf)", "الطائف": "Taif", "تبوك": "Tabuk", "أبها": "Abha",
+    "خميس مشيط": "Khamis Mushait", "بريدة": "Buraydah", "حائل": "Hail", "جازان": "Jazan",
+    "نجران": "Najran", "ينبع": "Yanbu", "سكاكا (الجوف)": "Sakaka (Al-Jouf)", "عرعر": "Arar",
+    "الباحة": "Al-Baha", "حفر الباطن": "Hafar Al-Batin", "الكويت": "Kuwait", "الدوحة": "Doha",
+    "دبي": "Dubai", "أبوظبي": "Abu Dhabi", "الشارقة": "Sharjah", "المنامة": "Manama",
+    "مسقط": "Muscat", "القاهرة": "Cairo", "عمّان": "Amman", "بغداد": "Baghdad",
+}
+
 ADHKAR = [
     "سبحان الله وبحمده، سبحان الله العظيم",
     "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير",

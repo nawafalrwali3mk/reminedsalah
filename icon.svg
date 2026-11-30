@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2E8B57"/>
+      <stop offset="1" stop-color="#1B5E3B"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- crescent -->
+  <path d="M252.43 100.2 A32 32 0 1 0 284.92 145.69 A28 28 0 0 1 252.43 100.2 Z" fill="#E8C15A"/>
+  <g fill="#fff">
+    <!-- minarets -->
+    <rect x="110" y="232" width="32" height="168" rx="3"/>
+    <path d="M104 236 L126 182 L148 236 Z"/>
+    <rect x="370" y="232" width="32" height="168" rx="3"/>
+    <path d="M364 236 L386 182 L408 236 Z"/>
+    <!-- dome + finial -->
+    <rect x="253" y="184" width="6" height="26" rx="3"/>
+    <path d="M170 304 C170 236 212 210 256 204 C300 210 342 236 342 304 Z"/>
+    <!-- base -->
+    <rect x="158" y="296" width="196" height="104" rx="4"/>
+  </g>
+  <!-- door -->
+  <path d="M236 400 V364 a20 20 0 0 1 40 0 V400 Z" fill="#1B5E3B"/>
+</svg>

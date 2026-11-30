@@ -4,14 +4,14 @@ from datetime import date
 
 # طرق الحساب: زاوية الفجر، والعشاء (زاوية أو دقائق بعد المغرب)
 METHODS = {
-    "UmmAlQura": {"name": "أم القرى (السعودية)", "fajr": 18.5, "isha_min": 90},
-    "MWL": {"name": "رابطة العالم الإسلامي", "fajr": 18.0, "isha": 17.0},
-    "Egypt": {"name": "الهيئة المصرية العامة للمساحة", "fajr": 19.5, "isha": 17.5},
-    "Karachi": {"name": "جامعة العلوم الإسلامية - كراتشي", "fajr": 18.0, "isha": 18.0},
-    "ISNA": {"name": "أمريكا الشمالية (ISNA)", "fajr": 15.0, "isha": 15.0},
-    "Kuwait": {"name": "الكويت", "fajr": 18.0, "isha": 17.5},
-    "Qatar": {"name": "قطر", "fajr": 18.0, "isha_min": 90},
-    "Dubai": {"name": "الإمارات", "fajr": 18.2, "isha": 18.2},
+    "UmmAlQura": {"name": "أم القرى (السعودية)", "name_en": "Umm al-Qura (Saudi)", "fajr": 18.5, "isha_min": 90},
+    "MWL": {"name": "رابطة العالم الإسلامي", "name_en": "Muslim World League", "fajr": 18.0, "isha": 17.0},
+    "Egypt": {"name": "الهيئة المصرية العامة للمساحة", "name_en": "Egyptian General Authority", "fajr": 19.5, "isha": 17.5},
+    "Karachi": {"name": "جامعة العلوم الإسلامية - كراتشي", "name_en": "Univ. of Islamic Sciences, Karachi", "fajr": 18.0, "isha": 18.0},
+    "ISNA": {"name": "أمريكا الشمالية (ISNA)", "name_en": "North America (ISNA)", "fajr": 15.0, "isha": 15.0},
+    "Kuwait": {"name": "الكويت", "name_en": "Kuwait", "fajr": 18.0, "isha": 17.5},
+    "Qatar": {"name": "قطر", "name_en": "Qatar", "fajr": 18.0, "isha_min": 90},
+    "Dubai": {"name": "الإمارات", "name_en": "UAE", "fajr": 18.2, "isha": 18.2},
 }
 
 PRAYER_KEYS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]
@@ -100,11 +100,11 @@ def get_times(day: date, lat, lng, tz, method="UmmAlQura", asr_factor=1, offsets
     return result
 
 
-def fmt(minutes, h12=True):
+def fmt(minutes, h12=True, am="ص", pm="م"):
     minutes %= 1440
     h, m = divmod(minutes, 60)
     if not h12:
         return f"{h:02d}:{m:02d}"
-    suffix = "ص" if h < 12 else "م"
+    suffix = am if h < 12 else pm
     h = h % 12 or 12
     return f"{h}:{m:02d} {suffix}"
