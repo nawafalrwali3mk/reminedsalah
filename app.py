@@ -759,6 +759,17 @@ class App:
             self.prayed.clear()
         self.times = self.compute_times(today)
         self.tomorrow_fajr = self.compute_times(today + timedelta(days=1))["fajr"] + 1440
+        # لو تغيّرت الأوقات (تعديل الدقائق، المدينة، ساعة الجهاز) وصارت صلاة في المستقبل،
+        # نشيل علامة "صليت" والتنبيهات اللي انعرضت لها، عشان تنبّه وتقفل في وقتها الصحيح.
+        now = datetime.now()
+        now_min = now.hour * 60 + now.minute
+        for k in PRAYERS:
+            t = self.times[k]
+            if t > now_min:
+                self.prayed.discard(k)
+                self.fired.discard((k, "adhan"))
+            if now_min < t - self.s["pre_alert_minutes"]:
+                self.fired.discard((k, "pre"))
         place = city_name(self.s["city"]) if not self.s["custom_location"] else T("custom_loc")
         self.head.itemconfig(self.sub_id, text=f"{place}  •  {today.strftime('%Y/%m/%d')}")
         for k, (r, name, tm, mark) in self.rows.items():
@@ -774,9 +785,10 @@ class App:
     # ---- الحلقة الرئيسية (كل ثانية)
     def loop(self):
         now = datetime.now()
-        if now.date() != self.today:
-            self.refresh()
         now_min = now.hour * 60 + now.minute
+        if now.date() != self.today or now_min != getattr(self, "_last_min", None):
+            self._last_min = now_min   # نعيد الحساب كل دقيقة (لو تغيّرت ساعة الجهاز)
+            self.refresh()
         now_sec = now_min * 60 + now.second
         nk, nt = self.next_prayer(now_min + now.second / 60)
         left = max(0, nt * 60 - now_sec)
